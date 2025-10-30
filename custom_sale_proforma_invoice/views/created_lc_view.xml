@@ -1,0 +1,111 @@
+<odoo>
+    <record id="view_lc_details_forms" model="ir.ui.view">
+         <field name="name">letter.of.credit.form</field>
+         <field name="model">letter.of.credit</field>
+         <field name="arch" type="xml">
+     <form string="Letter of Credit">
+        <header>
+          <button name="action_submit" type="object" string="Submit" states="draft" class="btn-primary"/>
+          <button name="action_done" type="object" string="Done" states="submitted" class="btn-success"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,submitted,done"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="reference" readonly="1"/></h1>
+          </div>
+
+          <!-- Link to Sales Order (prefilled via context, editable in draft) -->
+          <group>
+            <field name="sale_order_id"
+                   options="{'no_open': False}"
+                   attrs="{'readonly': [('state','!=','draft')]}"/>
+          </group>
+
+          <group>
+            <group string="LC">
+              <field name="lc_number" required="1"/>
+              <field name="lc_opening_company"/>
+              <field name="beneficiary"/>
+              <field name="employee_id"/>
+            </group>
+            <group string="Dates">
+              <field name="date_of_issue"/>
+              <field name="date_expiry"/>
+              <field name="latest_shipment_date"/>
+            </group>
+            <group string="Ports">
+              <field name="port_of_loading"/>
+              <field name="port_of_discharge"/>
+            </group>
+            <group string="Bank Amount">
+              <field name="lc_opening_bank"/>
+              <field name="bank_reference"/>
+              <field name="currency_code"/>
+              <field name="amount"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Documents Required">
+              <group>
+                <group>
+                  <field name="commercial_invoice_attachement" widget="many2many_binary" required="1"/>
+                  <field name="show_original_commercial" readonly="1"/>
+                  <field name="packing_list_attachement" widget="many2many_binary" required="1"/>
+                  <field name="show_packing_list" readonly="1"/>
+                </group>
+                <group>
+                  <field name="certificate_of_origin_attachement" widget="many2many_binary" required="1"/>
+                  <field name="show_certificate_of_origin" readonly="1"/>
+                  <field name="airway_bill_attachement" widget="many2many_binary" required="1"/>
+                  <field name="show_airway_bill" readonly="1"/>
+                  <field name="beneficiary_ofconfirmation_attachement" widget="many2many_binary" required="1"/>
+                  <field name="show_beneficiary_confirmation" readonly="1"/>
+                </group>
+              </group>
+            </page>
+          </notebook>
+
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers"/>
+            <field name="activity_ids" widget="mail_activity"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+        </sheet>
+      </form>
+        </field>
+    </record>
+    <record id="view_letter_of_credit_tree" model="ir.ui.view">
+        <field name="name">letter.of.credit.tree</field>
+        <field name="model">letter.of.credit</field>
+        <field name="arch" type="xml">
+            <tree string="Letters of Credit">
+                <field name="sale_order_id"/>
+                <field name="reference"/>
+                <field name="lc_number"/> 
+                <field name="lc_opening_company"/> 
+                <field name="date_of_issue"/>  
+                <field name="date_expiry"/>                    
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action and Menu -->
+    <record id="action_letter_of_credit" model="ir.actions.act_window">
+        <field name="name">Letter of Credit</field>
+        <field name="res_model">letter.of.credit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_letter_of_credit_root" 
+              name="Letter of Credit" 
+              action="action_letter_of_credit"
+              parent = "sale.sale_order_menu"
+              sequence="50"/>
+    
+</odoo>
+
+
+
+

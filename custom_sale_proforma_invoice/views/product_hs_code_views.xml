@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_HS_code_tree" model="ir.ui.view">
+        <field name="name">product.hse.code.tree</field>
+        <field name="model">product.hse.code</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="HS_code"/>
+                <!--field name="duration"/-->
+            </tree>
+        </field>
+    </record>
+    <record id="view_product_HS_code_form" model="ir.ui.view">
+        <field name="name">product.hse.code.form</field>
+        <field name="model">product.hse.code</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="HS_code"/>
+                        <!--field name="duration"/-->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_product_HS_code" model="ir.actions.act_window">
+        <field name="name">HS code </field>
+        <field name="res_model">product.hse.code</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_product_HS_code"
+              name="Hs code"
+              parent="stock.menu_stock_config_settings"
+              action="action_product_HS_code"/>
+</odoo>
